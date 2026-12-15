@@ -2,7 +2,7 @@ schema = 1
 
 [steam]
 app-id = 2122620
-development-branch = "vapor-dev"
+development-branch = "dev"
 product = "packagepack"
 
 [steam.depots.common]
