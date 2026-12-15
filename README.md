@@ -21,11 +21,11 @@ registered by `Workspace.vapor.toml` under `[[workspace.projects]]`; their
 the content identities and composition. These first-party artifacts are
 depot-provided local content, not Steam Workshop items.
 
-`App-Source.vapor.toml` owns the Steam AppID and depot IDs. Its common depot
-contains only `Packagepack.vapor.toml`; each OS depot stages one primary
-Packagepack executable. Any required target DLL
-sidecars must be listed explicitly in that OS depot's include list.
-The GNullVM Windows depot declares `libunwind.dll` beside the executable.
+Workspace.vapor.toml owns the Loo-Cast source identity. The separate
+Steam-Delivery.vapor.toml owns its Steam AppID, product kind, depot IDs, and
+allowlisted file membership. It does not declare or override repository
+identity. The common depot contains only Packagepack.vapor.toml; each OS depot
+stages one primary Packagepack executable and required sidecars.
 
 ## Vapor content workflow
 
@@ -38,7 +38,7 @@ content validate
 ```
 
 Use Vapor's **Package application** workspace action with both targets listed
-in `App-Source.vapor.toml`. It builds the source workspace in release mode,
+in `Steam-Delivery.vapor.toml`. It builds the source workspace in release mode,
 promotes each target executable into Vapor's managed install root, and stages
 only the allowlisted Steam payloads. Review the generated
 `output/root/content/{common,linux,windows}` trees before uploading to Steam.
